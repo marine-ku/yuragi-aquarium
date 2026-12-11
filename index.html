@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-180.png">
 <link rel="manifest" href="manifest.json">
-<meta name="claude:search" content="魚を育てる、のんびりした水槽の放置ゲームです。えさやりとそうじをしながら魚を繁殖させ、まれに生まれる色ちがいやまぼろしの魚を集めて図鑑を埋めます。金魚鉢から淡水・海・深海へと水槽が増え、目標を達成するとごほうびがもらえます。スマホの縦画面向けの、水の中を魚が泳ぐ育成ゲームです。">
+<meta name="claude:search" content="魚を育てる、のんびりした水槽の放置ゲームです。えさやりとそうじをしながら魚を繁殖させ、網ですくうミニゲームやお客さんの注文もこなして、まれに生まれる色ちがいやまぼろしの魚を集めて図鑑を埋めます。金魚鉢から淡水・海・深海へと水槽が増え、目標を達成するとごほうびがもらえます。スマホの縦画面向けの、水の中を魚が泳ぐ育成ゲームです。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap">
@@ -93,7 +93,7 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .bar i.low{background:var(--warn)}
 .mood{grid-column:1/-1;font-weight:700;font-size:14px;color:var(--sub);padding:0 4px}
 .mood.bad{color:var(--warn)}
-.acts2{display:flex;gap:10px;margin:10px 14px 0}
+.acts2{display:flex;gap:8px;margin:10px 14px 0}
 .acts2 button{flex:1;min-height:48px;border-radius:14px;border:0;background:var(--accent);color:var(--accent-ink);font-weight:800}
 .acts2 button.sub{background:var(--card);color:var(--ink);border:2px solid var(--line)}
 .acts2 button:disabled{opacity:.5}
@@ -163,6 +163,61 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
+/* ごきげん・きらきら */
+.chips{position:absolute;top:10px;left:12px;z-index:5;display:flex;gap:6px;flex-wrap:wrap;pointer-events:none}
+.tank.bowl .chips{left:50%;transform:translateX(-50%);top:5%;justify-content:center;width:80%}
+.chip{padding:2px 10px;border-radius:99px;font-size:12.5px;font-weight:800;color:#3a2a00;background:#ffe08a;box-shadow:0 1px 4px #0002;white-space:nowrap}
+.chip.shine{background:#eadcff;color:#3b1d63}
+.tank.boost .water{filter:saturate(1.25) brightness(1.06)}
+.tank.shine::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background-image:radial-gradient(2px 2px at 15% 25%,#fff,transparent),radial-gradient(2.5px 2.5px at 70% 18%,#fff,transparent),radial-gradient(2px 2px at 40% 62%,#fff,transparent),radial-gradient(2.5px 2.5px at 85% 55%,#fff,transparent),radial-gradient(2px 2px at 25% 80%,#fff,transparent);animation:twinkle 2.4s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.25}to{opacity:1}}
+.float.heart{color:#ff6b9a;text-shadow:0 1px 3px #fff9}
+.float.heart.dim{opacity:.6;font-size:14px}
+.fish.pet svg{animation:hop .5s ease-out}
+@keyframes hop{40%{transform:translateY(-10px) scale(1.1)}}
+
+/* 3つの行動ボタン */
+.acts2 button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1.2;padding:6px 2px;min-height:56px}
+.acts2 button b{font-size:15px}
+.acts2 button small{font-size:11.5px;font-weight:700;opacity:.85;white-space:nowrap}
+
+/* 注文 */
+.row.order.ready{border-color:var(--accent)}
+.row .rw{color:var(--ink)!important;font-weight:700}
+.ob{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px}
+.ob .buy{min-width:74px}
+.link{border:0;background:none;color:var(--sub);font-size:12.5px;font-weight:700;padding:6px 8px;min-height:32px}
+
+/* あみすくい */
+html.lock,html.lock body{overflow:hidden}
+.scoop{position:fixed;inset:0;z-index:15;display:flex;flex-direction:column;background:var(--bg)}
+.shead{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 14px 8px;max-width:520px;width:100%;margin:0 auto}
+.shead > b{font-size:17px;font-weight:800;white-space:nowrap}
+.scount{font-size:14px;font-weight:700;white-space:nowrap}
+.stime{flex:1;height:12px;border-radius:9px;background:var(--line);overflow:hidden}
+.stime i{display:block;height:100%;width:100%;background:var(--ok)}
+#scoopEnd{min-height:40px;padding:4px 12px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-weight:800;font-size:14px}
+.sarea{position:relative;flex:1;width:calc(100% - 20px);max-width:500px;margin:0 auto calc(10px + env(safe-area-inset-bottom));border-radius:22px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+.sarea.deep .sfish svg,.sfish.glow svg{filter:drop-shadow(0 0 6px #9ff3ff88)}
+.sfish{position:absolute;left:0;top:0;border:0;background:none;padding:8px;will-change:transform;touch-action:none}
+.sfish .flip{width:100%;height:100%}
+.sfish svg{display:block;width:100%;height:100%;overflow:visible;pointer-events:none}
+.sfish.rare svg{filter:drop-shadow(0 0 5px #ffe08a)}
+.sfish.myth svg{filter:drop-shadow(0 0 6px #fff) drop-shadow(0 0 12px #ffd1ec)}
+.sfish.got svg{animation:got .35s ease-in forwards}
+@keyframes got{to{transform:scale(.2) translateY(-30px);opacity:0}}
+.sring{position:absolute;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;border:3px solid #ffffffcc;pointer-events:none;animation:ring .45s ease-out forwards}
+@keyframes ring{from{transform:scale(.3);opacity:1}to{transform:scale(1.3);opacity:0}}
+.shint{position:absolute;left:0;right:0;top:42%;text-align:center;font-weight:800;font-size:18px;color:#fff;text-shadow:0 1px 4px #0008;pointer-events:none;animation:hint 3s ease-in forwards}
+@keyframes hint{70%{opacity:1}to{opacity:0}}
+.catch{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px}
+.catch .cell{position:relative;background:var(--card);color:var(--ink)}
+.catch .cell span{font-size:10.5px;line-height:1.2;text-align:center}
+.catch .cell .vb{margin:0;font-size:9.5px;padding:0 5px}
+.catch .cell.sel{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.catch .cell:disabled{opacity:1;cursor:default}
+.catch em{position:absolute;top:-6px;right:-4px;font-style:normal;font-size:10px;font-weight:800;padding:0 5px;border-radius:8px;background:var(--accent);color:#fff}
+
 </style>
 </head>
 <body>
@@ -190,13 +245,16 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
       <div class="fx" id="fx"></div>
       <div class="swim" id="swim"></div>
       <div class="murk" id="murk" aria-hidden="true"></div>
+      <div class="chips" id="chips" aria-live="polite"></div>
       <div class="locked" id="locked" hidden></div>
     </div>
-    <div class="status" id="status"></div>
     <div class="acts2" id="acts">
-      <button type="button" id="feed">えさをあげる</button>
-      <button type="button" id="clean">そうじする</button>
+      <button type="button" id="feed"></button>
+      <button type="button" id="clean"></button>
+      <button type="button" id="scoopBtn"></button>
     </div>
+    <div class="status" id="status"></div>
+    <section class="block" id="orderBox"></section>
     <section class="block" id="breedBox"></section>
     <section class="block" id="fishBox"></section>
   </main>
@@ -212,6 +270,15 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
     <button type="button" data-v="book">ずかん</button>
   </nav>
 </div>
+<div class="scoop" id="scoop" hidden>
+  <div class="shead">
+    <b>あみすくい</b>
+    <span class="scount">すくった <b id="scoopN">0</b>匹</span>
+    <div class="stime" aria-hidden="true"><i id="scoopBar"></i></div>
+    <button type="button" id="scoopEnd">おわる</button>
+  </div>
+  <div class="sarea" id="sarea"></div>
+</div>
 <div class="sheet" id="sheet" hidden><div class="card" id="card" role="dialog" aria-modal="true"></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
@@ -221,65 +288,65 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 
   // 水槽。cap: 入る数、unlock: 開くのに必要なしんじゅ、payback: 魚の値段を何時間で取り戻せるか
   const TANKS = [
-    { id: 'bowl', name: '金魚鉢', short: '金魚鉢', cap: 4, unlock: 0, payback: 1, water: ['#bfe9ff', '#7cc8ef'], sand: '#e9d7a8' },
-    { id: 'fresh', name: '淡水の水槽', short: '淡水', cap: 8, unlock: 2000, payback: 3, water: ['#a8e6cf', '#3aa38a'], sand: '#c9b48a' },
-    { id: 'sea', name: '海の水槽', short: '海水', cap: 10, unlock: 5000000, payback: 6, water: ['#7fd3ff', '#1f6fb5'], sand: '#f1e3c2' },
-    { id: 'deep', name: '深海の水槽', short: '深海', cap: 10, unlock: 500000000, payback: 12, water: ['#1b2a5a', '#05081c'], sand: '#2a2540' }
+    { id: 'bowl', name: '金魚鉢', short: '金魚鉢', cap: 4, unlock: 0, payback: 0.12, water: ['#bfe9ff', '#7cc8ef'], sand: '#e9d7a8' },
+    { id: 'fresh', name: '淡水の水槽', short: '淡水', cap: 8, unlock: 3000, payback: 0.3, water: ['#a8e6cf', '#3aa38a'], sand: '#c9b48a' },
+    { id: 'sea', name: '海の水槽', short: '海水', cap: 10, unlock: 20000000, payback: 1.5, water: ['#7fd3ff', '#1f6fb5'], sand: '#f1e3c2' },
+    { id: 'deep', name: '深海の水槽', short: '深海', cap: 10, unlock: 6000000000, payback: 3, water: ['#1b2a5a', '#05081c'], sand: '#2a2540' }
   ];
 
   // shape: gold / veil / slim / round / flat / cat / big / oval / puffer / jelly / lantern / long
   // pattern: none / line / stripe / spots。rare: いろちがいの色。breed: 卵ができるまでの時間（時間）
   const FISH = [
-    { id: 'akahire', name: 'あかひれ', tank: 0, shape: 'gold', pattern: 'none', body: '#ff6b3d', fin: '#ffa47f', acc: '#fff3e0', rare: ['#f4f1ea', '#ff6b3d', '#ff6b3d'], price: 10, breed: 0.4, size: 0.9,
+    { id: 'akahire', name: 'あかひれ', tank: 0, shape: 'gold', pattern: 'none', body: '#ff6b3d', fin: '#ffa47f', acc: '#fff3e0', rare: ['#f4f1ea', '#ff6b3d', '#ff6b3d'], price: 10, breed: 0.05, size: 0.9,
       desc: 'ひれの赤い、元気な小さな魚。はじめての一匹にぴったり。' },
-    { id: 'kometsubu', name: 'こめつぶ', tank: 0, shape: 'slim', pattern: 'line', body: '#eef2f5', fin: '#cfdbe3', acc: '#5cc8ff', rare: ['#ffe8a3', '#ffd36e', '#ff7a45'], price: 25, breed: 0.5, size: 0.7,
+    { id: 'kometsubu', name: 'こめつぶ', tank: 0, shape: 'slim', pattern: 'line', body: '#eef2f5', fin: '#cfdbe3', acc: '#5cc8ff', rare: ['#ffe8a3', '#ffd36e', '#ff7a45'], price: 25, breed: 0.07, size: 0.7,
       desc: 'お米つぶのように小さい。群れで泳ぐのが好き。' },
-    { id: 'kuromaru', name: 'くろまる', tank: 0, shape: 'round', pattern: 'none', body: '#35323f', fin: '#57546a', acc: '#ffd54a', rare: ['#ff9fb2', '#ffc6d1', '#ffffff'], price: 60, breed: 0.65, size: 0.9,
+    { id: 'kuromaru', name: 'くろまる', tank: 0, shape: 'round', pattern: 'none', body: '#35323f', fin: '#57546a', acc: '#ffd54a', rare: ['#ff9fb2', '#ffc6d1', '#ffffff'], price: 60, breed: 0.09, size: 0.9,
       desc: 'まんまるの黒い魚。じっとしている時間が長い。' },
-    { id: 'buchi', name: 'ぶちもよう', tank: 0, shape: 'gold', pattern: 'spots', body: '#fff4e8', fin: '#ffd0b5', acc: '#ff6b3d', rare: ['#fff4e8', '#c8e6ff', '#2f6fd6'], price: 140, breed: 0.8, size: 1,
+    { id: 'buchi', name: 'ぶちもよう', tank: 0, shape: 'gold', pattern: 'spots', body: '#fff4e8', fin: '#ffd0b5', acc: '#ff6b3d', rare: ['#fff4e8', '#c8e6ff', '#2f6fd6'], price: 140, breed: 0.12, size: 1,
       desc: '白地に赤いぶち。一匹ずつ模様がちがう。' },
-    { id: 'hirahime', name: 'ひらひら姫', tank: 0, shape: 'veil', pattern: 'none', body: '#ff8fbf', fin: '#ffd0e4', acc: '#ffffff', rare: ['#b9a7ff', '#e2d9ff', '#ffffff'], price: 320, breed: 1, size: 1.05,
+    { id: 'hirahime', name: 'ひらひら姫', tank: 0, shape: 'veil', pattern: 'none', body: '#ff8fbf', fin: '#ffd0e4', acc: '#ffffff', rare: ['#b9a7ff', '#e2d9ff', '#ffffff'], price: 320, breed: 0.15, size: 1.05,
       desc: '長いしっぽをドレスのようになびかせる。' },
-    { id: 'yumegyo', name: 'ゆめぎょ', tank: 0, shape: 'round', pattern: 'spots', cheeks: true, body: '#ffe066', fin: '#fff3b0', acc: '#ff8fab', rare: ['#9ff0e0', '#dafff6', '#4a7cff'], price: 700, breed: 1.3, size: 1,
+    { id: 'yumegyo', name: 'ゆめぎょ', tank: 0, shape: 'round', pattern: 'spots', cheeks: true, body: '#ffe066', fin: '#fff3b0', acc: '#ff8fab', rare: ['#9ff0e0', '#dafff6', '#4a7cff'], price: 700, breed: 0.2, size: 1,
       desc: 'ほっぺがふくらんだ、夢見ごこちの魚。' },
 
-    { id: 'neon', name: 'ネオンこびと', tank: 1, shape: 'slim', pattern: 'line', body: '#22365e', fin: '#8fb6ff', acc: '#3ee6ff', rare: ['#ff4d6d', '#ffb3c1', '#ffe066'], price: 1500, breed: 1.5, size: 0.7,
+    { id: 'neon', name: 'ネオンこびと', tank: 1, shape: 'slim', pattern: 'line', body: '#22365e', fin: '#8fb6ff', acc: '#3ee6ff', rare: ['#ff4d6d', '#ffb3c1', '#ffe066'], price: 1500, breed: 0.25, size: 0.7,
       desc: '体に光る線をもつ、小さな群れの魚。' },
-    { id: 'tsukinoha', name: 'つきのは', tank: 1, shape: 'flat', pattern: 'stripe', body: '#f2f2f2', fin: '#dcdcdc', acc: '#2b2b2b', rare: ['#ffc94a', '#ffe7a3', '#8a4b08'], price: 3200, breed: 2, size: 1.1,
+    { id: 'tsukinoha', name: 'つきのは', tank: 1, shape: 'flat', pattern: 'stripe', body: '#f2f2f2', fin: '#dcdcdc', acc: '#2b2b2b', rare: ['#ffc94a', '#ffe7a3', '#8a4b08'], price: 3200, breed: 0.3, size: 1.1,
       desc: '三日月のような形のひれで、ゆったり泳ぐ。' },
-    { id: 'hanabi', name: 'しっぽ花火', tank: 1, shape: 'veil', pattern: 'spots', body: '#4cc9f0', fin: '#f72585', acc: '#fee440', rare: ['#ff8c42', '#7209b7', '#ffffff'], price: 7000, breed: 2.5, size: 0.85,
+    { id: 'hanabi', name: 'しっぽ花火', tank: 1, shape: 'veil', pattern: 'spots', body: '#4cc9f0', fin: '#f72585', acc: '#fee440', rare: ['#ff8c42', '#7209b7', '#ffffff'], price: 7000, breed: 0.4, size: 0.85,
       desc: 'しっぽを広げると、花火のように色がはじける。' },
-    { id: 'doroasobi', name: 'どろあそび', tank: 1, shape: 'cat', pattern: 'spots', body: '#c9a37a', fin: '#e2c9a6', acc: '#6b4a2b', rare: ['#f0f0f0', '#ffd6e0', '#c06c84'], price: 15000, breed: 3, size: 0.95,
+    { id: 'doroasobi', name: 'どろあそび', tank: 1, shape: 'cat', pattern: 'spots', body: '#c9a37a', fin: '#e2c9a6', acc: '#6b4a2b', rare: ['#f0f0f0', '#ffd6e0', '#c06c84'], price: 15000, breed: 0.5, size: 0.95,
       desc: '底の砂をつついて遊ぶ。ひげがチャームポイント。' },
-    { id: 'ruby', name: 'ルビーのしずく', tank: 1, shape: 'slim', pattern: 'none', body: '#e63946', fin: '#ff8fa3', acc: '#ffffff', rare: ['#2ec4b6', '#9ff3ea', '#ffffff'], price: 32000, breed: 3.5, size: 0.8,
+    { id: 'ruby', name: 'ルビーのしずく', tank: 1, shape: 'slim', pattern: 'none', body: '#e63946', fin: '#ff8fa3', acc: '#ffffff', rare: ['#2ec4b6', '#9ff3ea', '#ffffff'], price: 32000, breed: 0.6, size: 0.8,
       desc: '宝石のように赤くすきとおった魚。' },
-    { id: 'aruji', name: '森のあるじ', tank: 1, shape: 'big', pattern: 'stripe', body: '#2a9d8f', fin: '#e9c46a', acc: '#e76f51', rare: ['#6a4c93', '#c9a7ff', '#ffd166'], price: 70000, breed: 4.5, size: 1.35,
+    { id: 'aruji', name: '森のあるじ', tank: 1, shape: 'big', pattern: 'stripe', body: '#2a9d8f', fin: '#e9c46a', acc: '#e76f51', rare: ['#6a4c93', '#c9a7ff', '#ffd166'], price: 70000, breed: 0.75, size: 1.35,
       desc: '水草の森を見守る、大きくておだやかな魚。' },
 
-    { id: 'shimakko', name: 'しまっこ', tank: 2, shape: 'oval', pattern: 'stripe', body: '#ff7b00', fin: '#ff9a3c', acc: '#ffffff', rare: ['#2b2b2b', '#4a4a4a', '#ffffff'], price: 150000, breed: 4, size: 0.9,
+    { id: 'shimakko', name: 'しまっこ', tank: 2, shape: 'oval', pattern: 'stripe', body: '#ff7b00', fin: '#ff9a3c', acc: '#ffffff', rare: ['#2b2b2b', '#4a4a4a', '#ffffff'], price: 150000, breed: 1.2, size: 0.9,
       desc: '白いしまもようの、人なつっこい海の魚。' },
-    { id: 'aoirohime', name: 'あおいろ姫', tank: 2, shape: 'oval', pattern: 'line', body: '#2d6cdf', fin: '#ffd23f', acc: '#0b1d51', rare: ['#9b5de5', '#f15bb5', '#2b0b3f'], price: 330000, breed: 5, size: 1,
+    { id: 'aoirohime', name: 'あおいろ姫', tank: 2, shape: 'oval', pattern: 'line', body: '#2d6cdf', fin: '#ffd23f', acc: '#0b1d51', rare: ['#9b5de5', '#f15bb5', '#2b0b3f'], price: 330000, breed: 1.5, size: 1,
       desc: 'あざやかな青に、黄色いしっぽ。' },
-    { id: 'fugumaru', name: 'ふぐまる', tank: 2, shape: 'puffer', pattern: 'spots', body: '#f6e7b4', fin: '#e0c98a', acc: '#6b5b3e', rare: ['#ffb3c6', '#ff8fab', '#c9184a'], price: 700000, breed: 6, size: 0.95,
+    { id: 'fugumaru', name: 'ふぐまる', tank: 2, shape: 'puffer', pattern: 'spots', body: '#f6e7b4', fin: '#e0c98a', acc: '#6b5b3e', rare: ['#ffb3c6', '#ff8fab', '#c9184a'], price: 700000, breed: 1.8, size: 0.95,
       desc: 'おどろくと、ぷくっとふくらむ。' },
-    { id: 'kurage', name: 'ゆらゆらクラゲ', tank: 2, shape: 'jelly', pattern: 'none', body: '#cde7ff', fin: '#a3cef1', acc: '#ffffff', rare: ['#ffc8dd', '#ffafcc', '#ffffff'], price: 1500000, breed: 7, size: 1,
+    { id: 'kurage', name: 'ゆらゆらクラゲ', tank: 2, shape: 'jelly', pattern: 'none', body: '#cde7ff', fin: '#a3cef1', acc: '#ffffff', rare: ['#ffc8dd', '#ffafcc', '#ffffff'], price: 1500000, breed: 2.1, size: 1,
       desc: '水の流れにまかせて、ただよっている。' },
-    { id: 'nijiuo', name: 'にじうお', tank: 2, shape: 'slim', pattern: 'line', body: '#4ade80', fin: '#60a5fa', acc: '#f472b6', rare: ['#fbbf24', '#f97316', '#a855f7'], price: 3200000, breed: 8, size: 0.95,
+    { id: 'nijiuo', name: 'にじうお', tank: 2, shape: 'slim', pattern: 'line', body: '#4ade80', fin: '#60a5fa', acc: '#f472b6', rare: ['#fbbf24', '#f97316', '#a855f7'], price: 3200000, breed: 2.4, size: 0.95,
       desc: '光の当たり方で、体の色が七色に変わる。' },
-    { id: 'hoseki', name: 'うみのほうせき', tank: 2, shape: 'flat', pattern: 'spots', body: '#0ea5e9', fin: '#fde047', acc: '#ffffff', rare: ['#10b981', '#a7f3d0', '#ffffff'], price: 7000000, breed: 9, size: 1.15,
+    { id: 'hoseki', name: 'うみのほうせき', tank: 2, shape: 'flat', pattern: 'spots', body: '#0ea5e9', fin: '#fde047', acc: '#ffffff', rare: ['#10b981', '#a7f3d0', '#ffffff'], price: 7000000, breed: 3, size: 1.15,
       desc: 'サンゴ礁の宝物とよばれる、きらめく魚。' },
 
-    { id: 'chochin', name: 'ちょうちんさん', tank: 3, shape: 'lantern', pattern: 'none', body: '#4a3f55', fin: '#6d5f7a', acc: '#fff3a0', rare: ['#2f4858', '#3f6b80', '#7cf3ff'], price: 15000000, breed: 9, size: 1.05,
+    { id: 'chochin', name: 'ちょうちんさん', tank: 3, shape: 'lantern', pattern: 'none', body: '#4a3f55', fin: '#6d5f7a', acc: '#fff3a0', rare: ['#2f4858', '#3f6b80', '#7cf3ff'], price: 15000000, breed: 5, size: 1.05,
       desc: '頭の明かりで、暗い海をてらしている。' },
-    { id: 'hotaru', name: 'ほたるクラゲ', tank: 3, shape: 'jelly', pattern: 'none', glow: true, body: '#7cf3ff', fin: '#4cc9f0', acc: '#e0fbff', rare: ['#c77dff', '#e0aaff', '#ffffff'], price: 33000000, breed: 10, size: 0.9,
+    { id: 'hotaru', name: 'ほたるクラゲ', tank: 3, shape: 'jelly', pattern: 'none', glow: true, body: '#7cf3ff', fin: '#4cc9f0', acc: '#e0fbff', rare: ['#c77dff', '#e0aaff', '#ffffff'], price: 33000000, breed: 5.75, size: 0.9,
       desc: '深い海で、ほたるのように光る。' },
-    { id: 'ribbon', name: 'ぎんのリボン', tank: 3, shape: 'long', pattern: 'none', body: '#d9e2ec', fin: '#ff4d6d', acc: '#ffffff', rare: ['#ffd700', '#ff4d6d', '#ffffff'], price: 70000000, breed: 11, size: 1.3,
+    { id: 'ribbon', name: 'ぎんのリボン', tank: 3, shape: 'long', pattern: 'none', body: '#d9e2ec', fin: '#ff4d6d', acc: '#ffffff', rare: ['#ffd700', '#ff4d6d', '#ffffff'], price: 70000000, breed: 6.5, size: 1.3,
       desc: '銀色の長い体を、リボンのようにくねらせる。' },
-    { id: 'kurayami', name: 'くらやみめだま', tank: 3, shape: 'round', pattern: 'none', bigEye: true, body: '#3d2c5e', fin: '#5b4b8a', acc: '#ffffff', rare: ['#0b3d2e', '#1b998b', '#ffffff'], price: 150000000, breed: 12, size: 1,
+    { id: 'kurayami', name: 'くらやみめだま', tank: 3, shape: 'round', pattern: 'none', bigEye: true, body: '#3d2c5e', fin: '#5b4b8a', acc: '#ffffff', rare: ['#0b3d2e', '#1b998b', '#ffffff'], price: 150000000, breed: 7.5, size: 1,
       desc: '大きな目で、わずかな光も見のがさない。' },
-    { id: 'hoshikuzu', name: 'ほしくず魚', tank: 3, shape: 'oval', pattern: 'spots', glow: true, body: '#13294b', fin: '#1e3a8a', acc: '#fef08a', rare: ['#3b0a45', '#6b21a8', '#f0abfc'], price: 320000000, breed: 13, size: 1,
+    { id: 'hoshikuzu', name: 'ほしくず魚', tank: 3, shape: 'oval', pattern: 'spots', glow: true, body: '#13294b', fin: '#1e3a8a', acc: '#fef08a', rare: ['#3b0a45', '#6b21a8', '#f0abfc'], price: 320000000, breed: 8.5, size: 1,
       desc: '体に星くずのような光の点がちらばっている。' },
-    { id: 'nushi', name: 'うみのぬし', tank: 3, shape: 'big', pattern: 'stripe', glow: true, body: '#1f2937', fin: '#374151', acc: '#60a5fa', rare: ['#f8fafc', '#cbd5e1', '#f59e0b'], price: 700000000, breed: 15, size: 1.5,
+    { id: 'nushi', name: 'うみのぬし', tank: 3, shape: 'big', pattern: 'stripe', glow: true, body: '#1f2937', fin: '#374151', acc: '#60a5fa', rare: ['#f8fafc', '#cbd5e1', '#f59e0b'], price: 700000000, breed: 10, size: 1.5,
       desc: '深海のいちばん奥にすむという、伝説の大魚。' }
   ];
   // 1時間に生むしんじゅ = 値段 ÷ 水槽の payback
@@ -302,6 +369,8 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
       effect: function (lv, v) { return 'どの水槽にも +' + v + '匹'; }, desc: 'ひとつの水槽に入る魚が増える。' },
     { id: 'light', name: 'ライト', costs: [500, 12000, 400000, 10000000, 300000000], val: [1, 1.15, 1.3, 1.45, 1.6, 1.8],
       effect: function (lv, v) { return 'しんじゅ ×' + v; }, desc: '魚がきらきらして、しんじゅをたくさん生む。' },
+    { id: 'net', name: 'じょうぶな網', costs: [400, 30000, 3000000], val: [3, 4, 5, 6],
+      effect: function (lv, v) { return '網を ' + v + 'つまで持てる'; }, desc: 'あみすくいの網をたくさん持てる。網は20分にひとつ戻る。' },
     { id: 'book', name: '繁殖の本', costs: [1000, 40000, 1500000, 50000000], val: [0, 1, 2, 3, 4],
       effect: function (lv, v) { return '卵ができる速さ +' + (v * 15) + '%・いろちがい +' + (v * 2) + '%'; }, desc: '卵が早くでき、色ちがいも生まれやすくなる。' }
   ];
@@ -309,38 +378,48 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
   // 目標。順番に3つずつ見える。kind ごとの判定はエンジンが行う
   const GOALS = [
     { id: 'g1', text: '魚を2匹にする', kind: 'fishCount', n: 2, reward: 20 },
+    { id: 'p1', text: '泳いでいる魚にさわる', kind: 'pets', n: 1, reward: 10 },
     { id: 'g2', text: 'えさを3回あげる', kind: 'feeds', n: 3, reward: 15 },
     { id: 'g3', text: 'はじめての卵を見る', kind: 'born', n: 1, reward: 40 },
+    { id: 'a1', text: 'あみすくいをする', kind: 'scoops', n: 1, reward: 30 },
     { id: 'g4', text: '水槽をそうじする', kind: 'cleans', n: 1, reward: 30 },
     { id: 'g5', text: '金魚鉢をいっぱいにする', kind: 'full', tank: 0, reward: 60 },
+    { id: 'o1', text: 'お客さんの注文を届ける', kind: 'orders', n: 1, reward: 60 },
     { id: 'g6', text: '魚を1匹手放す', kind: 'sold', n: 1, reward: 50 },
     { id: 'g7', text: '図鑑を3つ埋める', kind: 'found', n: 3, reward: 80 },
+    { id: 'b1', text: 'ごきげんタイムにする', kind: 'boosts', n: 1, reward: 80 },
     { id: 'g8', text: '道具をひとつ買う', kind: 'upgrades', n: 1, reward: 100 },
     { id: 'g9', text: '「いろちがい」を見つける', kind: 'variant', v: 1, n: 1, reward: 200, egg: true },
+    { id: 'o2', text: '注文を5回届ける', kind: 'orders', n: 5, reward: 300 },
     { id: 'g10', text: 'しんじゅを累計1,000集める', kind: 'earned', n: 1000, reward: 150 },
     { id: 'g11', text: '金魚鉢の6種類をそろえる', kind: 'tankSet', tank: 0, reward: 400 },
     { id: 'g12', text: '淡水の水槽を開く', kind: 'open', tank: 1, reward: 500 },
+    { id: 'a2', text: 'あみすくいで20匹すくう', kind: 'caught', n: 20, reward: 1500 },
     { id: 'g13', text: '卵を10個かえす', kind: 'born', n: 10, reward: 600 },
     { id: 'g14', text: '「いろちがい」を3種類見つける', kind: 'variant', v: 1, n: 3, reward: 1500, egg: true },
     { id: 'g15', text: '淡水の水槽を魚でいっぱいにする', kind: 'full', tank: 1, reward: 3000 },
+    { id: 'o3', text: '注文を20回届ける', kind: 'orders', n: 20, reward: 20000 },
     { id: 'g16', text: '図鑑を12埋める', kind: 'found', n: 12, reward: 5000 },
     { id: 'g17', text: 'しんじゅを累計10万集める', kind: 'earned', n: 100000, reward: 10000 },
     { id: 'g18', text: '淡水の6種類をそろえる', kind: 'tankSet', tank: 1, reward: 20000, egg: true },
     { id: 'g19', text: '道具を合計8回強くする', kind: 'upgrades', n: 8, reward: 30000 },
     { id: 'g20', text: '海の水槽を開く', kind: 'open', tank: 2, reward: 50000 },
     { id: 'g21', text: '「まぼろし」を見つける', kind: 'variant', v: 2, n: 1, reward: 100000, egg: true },
+    { id: 'a3', text: 'あみすくいで100匹すくう', kind: 'caught', n: 100, reward: 200000 },
     { id: 'g22', text: '卵を50個かえす', kind: 'born', n: 50, reward: 150000 },
     { id: 'g23', text: '「いろちがい」を8種類見つける', kind: 'variant', v: 1, n: 8, reward: 300000, egg: true },
     { id: 'g24', text: '海の6種類をそろえる', kind: 'tankSet', tank: 2, reward: 1000000 },
     { id: 'g25', text: '図鑑を30埋める', kind: 'found', n: 30, reward: 1500000 },
+    { id: 'o4', text: '注文を60回届ける', kind: 'orders', n: 60, reward: 3000000 },
     { id: 'g26', text: 'しんじゅを累計1,000万集める', kind: 'earned', n: 10000000, reward: 2000000 },
     { id: 'g27', text: '深海の水槽を開く', kind: 'open', tank: 3, reward: 3000000 },
     { id: 'g28', text: '「まぼろし」を3種類見つける', kind: 'variant', v: 2, n: 3, reward: 5000000, egg: true },
     { id: 'g29', text: '卵を200個かえす', kind: 'born', n: 200, reward: 10000000 },
+    { id: 'o5', text: '注文を150回届ける', kind: 'orders', n: 150, reward: 30000000 },
     { id: 'g30', text: '「いろちがい」を16種類見つける', kind: 'variant', v: 1, n: 16, reward: 20000000, egg: true },
     { id: 'g31', text: '深海の6種類をそろえる', kind: 'tankSet', tank: 3, reward: 50000000 },
     { id: 'g32', text: '図鑑を48埋める', kind: 'found', n: 48, reward: 80000000 },
-    { id: 'g33', text: '道具をすべて最大にする', kind: 'upgrades', n: 23, reward: 100000000 },
+    { id: 'g33', text: '道具をすべて最大にする', kind: 'upgrades', n: 26, reward: 100000000 },
     { id: 'g34', text: '「まぼろし」を8種類見つける', kind: 'variant', v: 2, n: 8, reward: 150000000, egg: true },
     { id: 'g35', text: '「いろちがい」を24種類すべて見つける', kind: 'variant', v: 1, n: 24, reward: 300000000 },
     { id: 'g36', text: '「まぼろし」を16種類見つける', kind: 'variant', v: 2, n: 16, reward: 500000000 },
@@ -363,8 +442,16 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
   const OFFLINE_CAP = 48;          // 留守の間に進める上限（時間）
   const OFFLINE_STEP = 2 / 60;     // 留守の間を進める刻み（時間）
   const HATCH = 0.25;              // 卵がかえるまで（繁殖時間に対する割合）
-  const GROW = 1.2;                // 子どもがおとなになるまで（同上）
+  const GROW = 1.0;                // 子どもがおとなになるまで（同上）
   const FEED = 40;
+  const BOOST = 1 / 6;             // ごきげんタイム・きらきらタイムの長さ（時間）
+  const BOOST_CD = 0.5;            // ごちそうをまたあげられるまで（時間）
+  const SHINE_CD = 1;              // ガラスをまたみがけるまで（時間）
+  const NET_T = 1 / 3;             // 網がひとつ戻るまで（時間）
+  const ORDER_T = 0.25;            // 注文が届く間隔（時間）
+  const MAX_ORDERS = 3;
+  const PET_CD = 10 * 60000;       // 同じ魚にさわれる間隔（ミリ秒）
+  const SCOOP_N = 16;              // あみすくいに出てくる魚の数
 
   const FI = {}; D.FISH.forEach(function (f, i) { FI[f.id] = f; f.idx = i; });
   const UP = {}; D.UPGRADES.forEach(function (u) { UP[u.id] = u; });
@@ -382,10 +469,11 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
     const s = {
       v: SAVE_VERSION, rs: (seed == null ? Math.floor(Math.random() * 4294967296) : seed) >>> 0,
       created: now, last: now, act: 0, pearls: 30, uid: 1,
-      tanks: D.TANKS.map(function (t, i) { return { open: i === 0, food: 70, dirt: 0, fish: [], prog: {} }; }),
-      up: {}, found: {}, claimed: {},
-      stats: { earned: 0, born: 0, laid: 0, feeds: 0, cleans: 0, sold: 0, bubbles: 0 }
+      tanks: D.TANKS.map(function (t, i) { return { open: i === 0, food: 70, dirt: 0, fish: [], prog: {}, boost: 0, shine: 0, bcd: 0, scd: 0 }; }),
+      up: {}, found: {}, claimed: {}, nets: 3, netT: 0, orders: [], orderT: ORDER_T * 0.8, oid: 1, scoop: null,
+      stats: {}
     };
+    fillStats(s);
     D.UPGRADES.forEach(function (u) { s.up[u.id] = 0; });
     addFish(s, 0, 'akahire', 0, true);
     return s;
@@ -397,9 +485,26 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
       if (!s || s.v !== SAVE_VERSION || !Array.isArray(s.tanks)) return null;
       D.UPGRADES.forEach(function (u) { if (typeof s.up[u.id] !== 'number') s.up[u.id] = 0; });
       while (s.tanks.length < D.TANKS.length) s.tanks.push({ open: false, food: 70, dirt: 0, fish: [], prog: {} });
-      s.tanks.forEach(function (t) { t.fish = t.fish.filter(function (f) { return FI[f.sp]; }); });
+      s.tanks.forEach(function (t) {
+        t.fish = t.fish.filter(function (f) { return FI[f.sp]; });
+        if (typeof t.boost !== 'number') t.boost = 0;
+        if (typeof t.bcd !== 'number') t.bcd = 0;
+        if (typeof t.scd !== 'number') t.scd = 0;
+        if (typeof t.shine !== 'number') t.shine = 0;
+      });
+      // あとから増えた項目（前の版の保存データにはない）
+      if (typeof s.nets !== 'number') { s.nets = 3; s.netT = 0; }
+      if (!Array.isArray(s.orders)) { s.orders = []; s.orderT = ORDER_T * 0.8; s.oid = 1; }
+      if (s.scoop) { s.nets++; s.scoop = null; }   // 途中で閉じたあみすくいは網を返す
+      fillStats(s);
       return s;
     } catch (e) { return null; }
+  }
+
+  function fillStats(s) {
+    ['earned', 'born', 'laid', 'feeds', 'cleans', 'sold', 'bubbles', 'pets', 'scoops', 'caught', 'orders', 'boosts'].forEach(function (k) {
+      if (typeof s.stats[k] !== 'number') s.stats[k] = 0;
+    });
   }
 
   // ---- 調べる関数 ----
@@ -436,7 +541,7 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
     if (!tk.open || hungry(tk)) return 0;
     let r = 0;
     tk.fish.forEach(function (fish) { if (stage(fish) === 'adult') r += fishRate(s, fish); });
-    return r * (murky(tk) ? 0.5 : 1);
+    return r * (murky(tk) ? 0.5 : 1) * (tk.boost > 0 ? 2 : 1);
   }
   function totalRate(s) { let r = 0; for (let t = 0; t < s.tanks.length; t++) r += tankRate(s, t); return r; }
   function breedSpeed(s) { return 1 + 0.15 * upVal(s, 'book'); }
@@ -467,7 +572,8 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
     let cur = 0, need = g.n || 1;
     switch (g.kind) {
       case 'fishCount': cur = fishCount(s); break;
-      case 'feeds': case 'cleans': case 'sold': case 'born': case 'earned': cur = s.stats[g.kind]; break;
+      case 'feeds': case 'cleans': case 'sold': case 'born': case 'earned':
+      case 'pets': case 'scoops': case 'caught': case 'orders': case 'boosts': cur = s.stats[g.kind]; break;
       case 'full': cur = s.tanks[g.tank].fish.length; need = cap(s, g.tank); break;
       case 'found': cur = foundCount(s); break;
       case 'upgrades': cur = upgradeCount(s); break;
@@ -531,16 +637,22 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
   function feed(s, t) {
     const tk = s.tanks[t];
     if (!tk.open) return { ok: false };
-    if (tk.food >= 98) return { ok: false, msg: 'おなかいっぱいのようです' };
+    // ごちそうは30分にいちど。あげると10分間ごきげんタイム（自動えさやり機があっても使える）
+    const boost = tk.bcd <= 0 && tk.fish.length > 0;
+    if (tk.food >= 98 && !boost) return { ok: false, msg: 'おなかいっぱいのようです' };
     tk.food = Math.min(100, tk.food + FEED); s.stats.feeds++;
-    return { ok: true };
+    if (boost) { tk.boost = BOOST; tk.bcd = BOOST_CD; s.stats.boosts++; }
+    return { ok: true, boost: boost };
   }
   function clean(s, t) {
     const tk = s.tanks[t];
     if (!tk.open) return { ok: false };
-    if (tk.dirt < 5) return { ok: false, msg: 'もうきれいです' };
+    // ガラスみがきは1時間にいちど。みがくと10分間きらきらタイム（いろちがいが生まれやすい）
+    const shine = tk.scd <= 0 && tk.fish.length > 0;
+    if (tk.dirt < 5 && !shine) return { ok: false, msg: 'もうきれいです' };
     tk.dirt = 0; s.stats.cleans++;
-    return { ok: true };
+    if (shine) { tk.shine = BOOST; tk.scd = SHINE_CD; }
+    return { ok: true, shine: shine };
   }
   function openTank(s, t) {
     const tk = s.tanks[t];
@@ -564,11 +676,116 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
     return p;
   }
 
+  // 泳いでいる魚にさわる。10分に1回、少しのしんじゅ
+  function pet(s, t, u, now) {
+    const fish = s.tanks[t].fish.find(function (x) { return x.u === u; });
+    if (!fish || stage(fish) === 'egg') return { ok: false };
+    if (fish.pt && now - fish.pt < PET_CD) return { ok: false, wait: (PET_CD - (now - fish.pt)) / 3600000 };
+    fish.pt = now;
+    const p = stage(fish) === 'adult' ? Math.max(1, Math.round(fishRate(s, fish) * 0.05)) : 1;
+    s.pearls += p; s.stats.earned += p; s.stats.pets++;
+    return { ok: true, pearls: p };
+  }
+
+  // ---- あみすくい ----
+  function maxNets(s) { return upVal(s, 'net'); }
+  function scoopValue(sp, v) { return Math.max(1, Math.round(FI[sp].rate * 0.25 * D.VARIANTS[v].sell)); }
+  function startScoop(s, t) {
+    const tk = s.tanks[t];
+    if (!tk.open) return { ok: false };
+    if (s.nets < 1) return { ok: false, msg: '網がありません。20分にひとつ戻ります' };
+    // まだ買えない種類も、たまに混ざる（すくって持ち帰ると図鑑に入る）
+    const list = BY_TANK[t], pool = [];
+    let locked = 0;
+    list.forEach(function (f) {
+      if (canBuy(s, f.id) || anyFound(s, f.id)) pool.push([f.id, 1]);
+      else if (locked++ === 0) pool.push([f.id, 0.35]);
+    });
+    let total = 0; pool.forEach(function (x) { total += x[1]; });
+    const fish = [];
+    for (let i = 0; i < SCOOP_N; i++) {
+      let r = rand(s) * total, sp = pool[0][0];
+      for (let k = 0; k < pool.length; k++) { r -= pool[k][1]; if (r < 0) { sp = pool[k][0]; break; } }
+      const x = rand(s), v = x < 0.0004 ? 2 : x < 0.015 ? 1 : 0;
+      fish.push({ sp: sp, v: v, val: scoopValue(sp, v) });
+    }
+    s.nets--; s.stats.scoops++;
+    s.scoop = { t: t, fish: fish };
+    return { ok: true, fish: fish };
+  }
+  // caught: すくった番号の配列、keep: 持ち帰る番号（なければ -1）
+  function finishScoop(s, caught, keep) {
+    const sc = s.scoop;
+    if (!sc) return { ok: false };
+    s.scoop = null;
+    const seen = {};
+    caught = (caught || []).filter(function (i) { if (seen[i] || !sc.fish[i]) return false; seen[i] = 1; return true; });
+    const res = { ok: true, pearls: 0, n: caught.length, kept: null };
+    let kept = -1;
+    if (keep >= 0 && seen[keep] && s.tanks[sc.t].fish.length < cap(s, sc.t)) {
+      const f = sc.fish[keep], isNew = !isFound(s, f.sp, f.v);
+      addFish(s, sc.t, f.sp, f.v, true);
+      res.kept = { sp: f.sp, v: f.v, isNew: isNew }; kept = keep;
+    }
+    caught.forEach(function (i) { if (i !== kept) res.pearls += sc.fish[i].val; });
+    s.pearls += res.pearls; s.stats.earned += res.pearls; s.stats.caught += caught.length;
+    return res;
+  }
+
+  // ---- お客さんの注文 ----
+  function makeOrder(s) {
+    const pool = D.FISH.filter(function (f) { return anyFound(s, f.id) && s.tanks[f.tank].open; });
+    if (!pool.length) return null;
+    // 今いる魚と、開いている中でいちばん新しい水槽の魚が出やすい
+    const top = Math.max.apply(null, pool.map(function (f) { return f.tank; }));
+    const have = {};
+    s.tanks.forEach(function (tk) { tk.fish.forEach(function (x) { have[x.sp] = 1; }); });
+    const w = pool.map(function (f) { return (f.tank === top ? 2 : 1) * (have[f.id] ? 4 : 1); });
+    let total = 0; w.forEach(function (x) { total += x; });
+    let r = rand(s) * total, f = pool[0];
+    for (let i = 0; i < pool.length; i++) { r -= w[i]; if (r < 0) { f = pool[i]; break; } }
+    let v = 0;
+    if (isFound(s, f.id, 2) && rand(s) < 0.08) v = 2;
+    else if (isFound(s, f.id, 1) && rand(s) < 0.3) v = 1;
+    const n = v === 0 && rand(s) < 0.4 ? 2 : 1;
+    const reward = Math.round(f.rate * 1.5 * D.VARIANTS[v].sell * n);
+    return { id: s.oid++, sp: f.id, v: v, n: n, reward: reward, net: v >= 1 || rand(s) < 0.25 ? 1 : 0 };
+  }
+  function orderMatches(s, o) {
+    const out = [];
+    s.tanks.forEach(function (tk, t) {
+      tk.fish.forEach(function (x) { if (x.sp === o.sp && x.v === o.v && stage(x) === 'adult') out.push({ t: t, fish: x }); });
+    });
+    return out;
+  }
+  function deliver(s, id) {
+    const k = s.orders.findIndex(function (o) { return o.id === id; });
+    if (k < 0) return { ok: false };
+    const o = s.orders[k], m = orderMatches(s, o);
+    if (m.length < o.n) return { ok: false, msg: 'おとなの魚が足りません' };
+    m.sort(function (a, b) { return a.fish.age - b.fish.age; }).slice(0, o.n).forEach(function (x) {
+      const tk = s.tanks[x.t]; tk.fish.splice(tk.fish.indexOf(x.fish), 1);
+    });
+    s.orders.splice(k, 1);
+    s.pearls += o.reward; s.stats.earned += o.reward; s.stats.orders++;
+    s.nets += o.net;
+    return { ok: true, reward: o.reward, net: o.net };
+  }
+  function dropOrder(s, id) {
+    const k = s.orders.findIndex(function (o) { return o.id === id; });
+    if (k < 0) return { ok: false };
+    s.orders.splice(k, 1);
+    s.orderT = Math.min(s.orderT, ORDER_T * 0.5);
+    return { ok: true };
+  }
+  function nextNetIn(s) { return s.nets >= maxNets(s) ? 0 : NET_T - s.netT; }
+  function nextOrderIn(s) { return s.orders.length >= MAX_ORDERS ? 0 : Math.max(0, ORDER_T - s.orderT); }
+
   // ---- 時間を進める ----
-  function variantOf(s, a, b) {
+  function variantOf(s, a, b, tk) {
     const r = (a.v >= 1 ? 1 : 0) + (b.v >= 1 ? 1 : 0), m = (a.v === 2 ? 1 : 0) + (b.v === 2 ? 1 : 0);
-    const pMyth = 0.004 + 0.025 * r + 0.08 * m;
-    const pRare = 0.04 + 0.18 * r + 0.02 * upVal(s, 'book');
+    const pMyth = 0.001 + 0.008 * r + 0.04 * m;
+    const pRare = 0.025 + 0.12 * r + 0.015 * upVal(s, 'book') + (tk && tk.shine > 0 ? 0.04 : 0);
     const x = rand(s);
     return x < pMyth ? 2 : x < pMyth + pRare ? 1 : 0;
   }
@@ -579,7 +796,9 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
     tk.fish.forEach(function (x) { if (stage(x) !== 'egg') eaters++; });
     tk.food = Math.max(0, Math.min(100, tk.food - eaters * D.FOOD_PER_FISH * dt + upVal(s, 'feeder') * dt));
     tk.dirt = Math.max(0, Math.min(100, tk.dirt + eaters * D.DIRT_PER_FISH * upVal(s, 'filter') * dt - upVal(s, 'snail') * dt));
-    const hun = hungry(tk), mur = murky(tk);
+    const hun = hungry(tk), mur = murky(tk), boosted = tk.boost > 0 && !hun;
+    tk.boost = Math.max(0, tk.boost - dt); tk.shine = Math.max(0, tk.shine - dt);
+    tk.bcd = Math.max(0, tk.bcd - dt); tk.scd = Math.max(0, tk.scd - dt);
     // 育つ（卵はいつでもかえる。子どもはおなかがすいていると育たない）
     tk.fish.forEach(function (x) {
       const st = stage(x);
@@ -602,18 +821,31 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
       const adults = tk.fish.filter(function (x) { return x.sp === f.id && stage(x) === 'adult'; });
       const pairs = Math.min(Math.floor(adults.length / 2), 3);
       if (!pairs) { tk.prog[f.id] = 0; return; }
-      tk.prog[f.id] = (tk.prog[f.id] || 0) + dt * pairs * sp;
+      tk.prog[f.id] = (tk.prog[f.id] || 0) + dt * pairs * sp * (boosted ? 2 : 1);
       if (tk.prog[f.id] < f.breed) return;
       if (tk.fish.length >= cap(s, t)) { tk.prog[f.id] = f.breed; ev.full[t] = true; return; }
       tk.prog[f.id] -= f.breed;
       const i = Math.floor(rand(s) * adults.length);
       let j = Math.floor(rand(s) * (adults.length - 1)); if (j >= i) j++;
-      tk.fish.push({ u: s.uid++, sp: f.id, v: variantOf(s, adults[i], adults[j]), age: 0 });
+      tk.fish.push({ u: s.uid++, sp: f.id, v: variantOf(s, adults[i], adults[j], tk), age: 0 });
       s.stats.laid++; ev.laid++;
     });
   }
-  function emptyEv() { return { earned: 0, born: 0, laid: 0, found: [], hungry: {}, murky: {}, full: {}, away: 0 }; }
-  function step(s, dt, ev) { for (let t = 0; t < s.tanks.length; t++) stepTank(s, t, dt, ev); }
+  function emptyEv() { return { earned: 0, born: 0, laid: 0, found: [], hungry: {}, murky: {}, full: {}, away: 0, nets: 0, orders: 0 }; }
+  function step(s, dt, ev) {
+    for (let t = 0; t < s.tanks.length; t++) stepTank(s, t, dt, ev);
+    // 網が戻る
+    if (s.nets < maxNets(s)) {
+      s.netT += dt;
+      while (s.netT >= NET_T && s.nets < maxNets(s)) { s.netT -= NET_T; s.nets++; ev.nets++; }
+    }
+    if (s.nets >= maxNets(s)) s.netT = 0;
+    // 注文が届く
+    if (s.orders.length < MAX_ORDERS) {
+      s.orderT += dt;
+      if (s.orderT >= ORDER_T) { const o = makeOrder(s); if (o) { s.orders.push(o); ev.orders++; } s.orderT = 0; }
+    } else s.orderT = 0;
+  }
 
   function tick(s, now) {
     const ev = emptyEv();
@@ -631,7 +863,8 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
   const E = {
     FI: FI, UP: UP, GO: GO, BY_TANK: BY_TANK, newGame: newGame, load: load, tick: tick,
     buyFish: buyFish, sellFish: sellFish, feed: feed, clean: clean, openTank: openTank, buyUpgrade: buyUpgrade, popBubble: popBubble,
-    claimGoal: claimGoal, visibleGoals: visibleGoals, goalProgress: goalProgress,
+    claimGoal: claimGoal, pet: pet, startScoop: startScoop, finishScoop: finishScoop, deliver: deliver, dropOrder: dropOrder,
+    orderMatches: orderMatches, maxNets: maxNets, nextNetIn: nextNetIn, nextOrderIn: nextOrderIn, BOOST: BOOST, BOOST_CD: BOOST_CD, SHINE_CD: SHINE_CD, visibleGoals: visibleGoals, goalProgress: goalProgress,
     upVal: upVal, upCost: upCost, cap: cap, stage: stage, untilNext: untilNext, isFound: isFound, anyFound: anyFound, canBuy: canBuy,
     mood: mood, tankRate: tankRate, totalRate: totalRate, fishRate: fishRate, breeding: breeding, sellPrice: sellPrice,
     foundCount: foundCount, variantCount: variantCount, upgradeCount: upgradeCount, key: key
@@ -766,13 +999,18 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => { el.classList.remove('on'); toastQ.shift(); if (toastQ.length) setTimeout(showToast, 250); }, 2300);
   }
-  function floatAt(x, y, text) {
-    const f = document.createElement('div'); f.className = 'float'; f.textContent = text;
+  function floatAt(x, y, text, cls) {
+    const f = document.createElement('div'); f.className = 'float' + (cls ? ' ' + cls : ''); f.textContent = text;
     f.style.left = x + 'px'; f.style.top = y + 'px'; $('tank').appendChild(f); setTimeout(() => f.remove(), 1300);
   }
   let sheetOpen = false;
   function openSheet(html) { $('card').innerHTML = html; $('sheet').hidden = false; sheetOpen = true; const b = $('card').querySelector('button'); if (b) b.focus({ preventScroll: true }); }
-  function closeSheet() { $('sheet').hidden = true; sheetOpen = false; }
+  function closeSheet() {
+    $('sheet').hidden = true; sheetOpen = false;
+    // すくった結果を選ばずに閉じたら、全部しんじゅにする
+    if (s.scoop && !sc) finishScoopUI(-1);
+    else if (newsPending) { newsPending = false; showNews(); }
+  }
   // 中身が変わったときだけ書きかえる（魚の絵の clipPath の番号は比べない）
   function setHTML(el, html) { const k = html.replace(/k\d+/g, 'k'); if (el._h !== k) { el.innerHTML = html; el._h = k; } }
 
@@ -825,6 +1063,11 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
       const b = $('locked').querySelector('[data-open]'); if (b) b.disabled = s.pearls < tk.unlock;
     }
     $('murk').style.opacity = st.open ? Math.max(0, (st.dirt - 25) / 75) * 0.55 : 0;
+    const on = st.open && st.fish.length;
+    $('tank').classList.toggle('shine', !!(on && st.shine > 0));
+    $('tank').classList.toggle('boost', !!(on && st.boost > 0));
+    setHTML($('chips'), on ? (st.boost > 0 ? '<span class="chip boost">ごきげん あと' + dur(st.boost) + '</span>' : '') +
+      (st.shine > 0 ? '<span class="chip shine">きらきら あと' + dur(st.shine) + '</span>' : '') : '');
   }
 
   // ---- 魚を泳がせる ----
@@ -859,7 +1102,7 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
       el.className = 'fish' + (fish.v === 2 ? ' myth' : '') + (f.glow ? ' glow' : '');
       el.style.width = w + 'px'; el.style.height = h + 'px';
       el.innerHTML = '<div class="flip">' + fishSvg(f, fish.v) + '</div>';
-      el.setAttribute('aria-label', f.name + (fish.v ? '（' + VNAME[fish.v] + '）' : '') + (stage === 'fry' ? 'の子ども' : ''));
+      el.setAttribute('aria-label', f.name + (fish.v ? '（' + VNAME[fish.v] + '）' : '') + (stage === 'fry' ? 'の子ども' : '') + 'にさわる');
       layer.appendChild(el);
       const nm = { el: el, sig: sig, sp: fish.sp, w: w, h: h, x: m && !m.egg ? m.x : Math.random() * Math.max(10, box.w - w), y: m && !m.egg ? m.y : box.h * 0.2 + Math.random() * box.h * 0.5,
         dir: 1, spd: (f.shape === 'jelly' ? 9 : f.shape === 'slim' ? 38 : 24) * (0.8 + Math.random() * 0.4), ph: Math.random() * 6 };
@@ -923,9 +1166,8 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
       '<div class="meter"><small><span>魚</span><span>' + st.fish.length + ' / ' + E.cap(s, t) + '</span></small></div>' +
       '<div class="meter"><small><span>しんじゅ</span><span>' + fmt(E.tankRate(s, t)) + ' / 時</span></small></div>' +
       '<p class="mood' + (m === 'happy' ? '' : ' bad') + '">' + msg + '</p>');
-    $('feed').disabled = st.food >= 98; $('clean').disabled = st.dirt < 5;
-    $('clean').className = st.dirt >= 50 ? '' : 'sub';
-    $('feed').className = st.food <= 40 ? '' : 'sub';
+    renderActs();
+    renderOrders();
 
     const br = E.breeding(s, t);
     const full = st.fish.length >= E.cap(s, t);
@@ -948,6 +1190,198 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
       return '<button type="button" class="row" data-fish="' + x.u + '"><span class="ic">' + (stg === 'egg' ? '<span class="egg" style="position:static;display:block;margin:8px auto"><i></i><i></i><i></i></span>' : fishSvg(f, x.v)) +
         '</span><span class="tx"><b>' + esc(f.name) + (stg === 'egg' ? 'の卵' : vbadge(x.v)) + '</b><small>' + sub + '</small></span></button>';
     }).join('') + '</div>' : '<p class="empty">まだ魚がいません。</p>'));
+  }
+
+  function renderActs() {
+    const st = s.tanks[cur], has = st.fish.length > 0;
+    const bReady = has && st.bcd <= 0, sReady = has && st.scd <= 0, mx = E.maxNets(s);
+    setHTML($('feed'), '<b>' + (bReady ? 'ごちそう' : 'えさ') + '</b><small>' +
+      (st.boost > 0 ? 'ごきげん中' : bReady ? 'ごきげん10分' : has ? 'ごちそうまで' + dur(st.bcd) : 'えさをあげる') + '</small>');
+    $('feed').disabled = !bReady && st.food >= 98;
+    $('feed').className = bReady || st.food <= 40 ? '' : 'sub';
+    setHTML($('clean'), '<b>' + (sReady ? 'ガラスみがき' : 'そうじ') + '</b><small>' +
+      (st.shine > 0 ? 'きらきら中' : sReady ? 'きらきら10分' : has ? 'みがけるまで' + dur(st.scd) : '水をきれいに') + '</small>');
+    $('clean').disabled = !sReady && st.dirt < 5;
+    $('clean').className = sReady || st.dirt >= 50 ? '' : 'sub';
+    setHTML($('scoopBtn'), '<b>あみすくい</b><small>網 ' + s.nets + '/' + mx + (s.nets < mx ? '・あと' + dur(E.nextNetIn(s)) : '') + '</small>');
+    $('scoopBtn').disabled = s.nets < 1;
+    $('scoopBtn').className = s.nets > 0 ? '' : 'sub';
+  }
+
+  // ---- お客さんの注文 ----
+  function renderOrders() {
+    const os = s.orders;
+    const rows = os.map((o) => {
+      const f = FI[o.sp], have = E.orderMatches(s, o).length, ok = have >= o.n;
+      return '<div class="row order' + (ok ? ' ready' : '') + '"><span class="ic">' + fishSvg(f, o.v) + '</span><span class="tx"><b>' + esc(f.name) + vbadge(o.v) + ' ×' + o.n + '</b>' +
+        '<small>おとな ' + Math.min(have, o.n) + ' / ' + o.n + '匹・' + D.TANKS[f.tank].short + '</small>' +
+        '<small class="rw">ごほうび しんじゅ ' + fmt(o.reward) + (o.net ? '＋網' : '') + '</small></span>' +
+        '<span class="ob"><button type="button" class="buy" data-deliver="' + o.id + '"' + (ok ? '' : ' disabled') + '>届ける</button>' +
+        '<button type="button" class="link" data-drop="' + o.id + '">ことわる</button></span></div>';
+    }).join('');
+    const next = os.length < 3 ? '次の注文まで あと' + dur(E.nextOrderIn(s)) : '注文は3つまで。届けるか、ことわると次が来ます';
+    setHTML($('orderBox'), '<h2>お客さんの注文</h2>' + (rows ? '<div class="list">' + rows + '</div>' : '') +
+      '<p class="lead" style="margin-top:6px">' + (E.foundCount(s) ? next : '魚を迎えると、注文が届くようになります') + '</p>');
+  }
+  function deliverUI(id, sure) {
+    const o = s.orders.find((x) => x.id === id); if (!o) return;
+    const m = E.orderMatches(s, o);
+    // 届けると、その種類のおとなが1匹以下になる水槽があれば確認する
+    if (!sure && m.length >= o.n) {
+      const t = FI[o.sp].tank, left = s.tanks[t].fish.filter((x) => x.sp === o.sp && E.stage(x) === 'adult').length - o.n;
+      if (left < 2) {
+        openSheet('<h3>' + esc(FI[o.sp].name) + 'を届けますか？</h3><p>届けると、おとなが' + Math.max(0, left) + '匹になり、この種類の卵ができなくなります。</p>' +
+          '<div class="acts"><button type="button" data-close>やめる</button><button type="button" class="main" data-deliveryes="' + id + '">届ける</button></div>');
+        return;
+      }
+    }
+    const r = E.deliver(s, id);
+    if (sheetOpen) closeSheet();
+    if (!r.ok) { if (r.msg) toast(r.msg); return; }
+    act();
+    toast('注文を届けました（しんじゅ +' + fmt(r.reward) + (r.net ? '・網 +1' : '') + '）');
+    renderAll(true);
+  }
+
+  // ---- さわる ----
+  function petFish(u, el) {
+    const r = E.pet(s, cur, u, Date.now());
+    const br = el.getBoundingClientRect(), tr = $('tank').getBoundingClientRect();
+    const x = br.left - tr.left + br.width / 2, y = br.top - tr.top;
+    if (!r.ok) {
+      if (r.wait != null) floatAt(x, y, '♡', 'heart dim');
+      else fishSheet(u);
+      return;
+    }
+    act();
+    floatAt(x, y, '♡ +' + fmt(r.pearls), 'heart');
+    el.classList.remove('pet'); void el.offsetWidth; el.classList.add('pet');
+    renderAll();
+  }
+
+  // ---- あみすくい ----
+  let sc = null;
+  function startScoopUI() {
+    if (sc) return;
+    const r = E.startScoop(s, cur);
+    if (!r.ok) { if (r.msg) toast(r.msg); return; }
+    act(); saveLocal();
+    const tk = D.TANKS[cur], area = $('sarea');
+    area.innerHTML = '<div class="shint">泳ぐ魚をタップしてすくおう</div>';
+    area.style.background = 'linear-gradient(' + tk.water[0] + ',' + tk.water[1] + ')';
+    area.className = 'sarea ' + tk.id;
+    $('scoop').hidden = false; $('scoopN').textContent = '0';
+    document.documentElement.classList.add('lock');
+    const W = area.clientWidth, H = area.clientHeight;
+    sc = { t0: performance.now(), dur: 20000, caught: [], done: false, W: W, H: H,
+      items: r.fish.map((x, i) => {
+        const f = FI[x.sp], w = Math.round(76 * f.size * (x.v === 2 ? 1.1 : 1)), h = Math.round(w * 2 / 3);
+        const el = document.createElement('button');
+        el.type = 'button'; el.className = 'sfish' + (x.v === 2 ? ' myth' : x.v === 1 ? ' rare' : '') + (f.glow ? ' glow' : '');
+        el.dataset.i = i; el.style.width = (w + 16) + 'px'; el.style.height = (h + 16) + 'px';
+        el.setAttribute('aria-label', f.name + (x.v ? '（' + VNAME[x.v] + '）' : '') + 'をすくう');
+        const dir = Math.random() < 0.5 ? 1 : -1;
+        el.innerHTML = '<div class="flip"' + (dir < 0 ? ' style="transform:scaleX(-1)"' : '') + '>' + fishSvg(f, x.v) + '</div>';
+        const secs = (3.4 + Math.random() * 1.6) / (x.v === 2 ? 1.7 : x.v === 1 ? 1.35 : 1);
+        return { el: el, i: i, w: w + 16, h: h + 16, dir: dir, born: 400 + i * 1100 + Math.random() * 300,
+          y: H * 0.06 + Math.random() * Math.max(10, H * 0.82 - h), spd: (W + w + 16) / secs, ph: Math.random() * 6, state: 0 };
+      }) };
+    requestAnimationFrame(scoopFrame);
+  }
+  function scoopFrame(now) {
+    if (!sc || sc.done) return;
+    const el = now - sc.t0, left = Math.max(0, sc.dur - el);
+    $('scoopBar').style.width = (left / sc.dur * 100) + '%';
+    let alive = 0;
+    sc.items.forEach((it) => {
+      if (it.state === 2) return;
+      const age = el - it.born;
+      if (age < 0) { alive++; return; }
+      if (it.state === 0) { $('sarea').appendChild(it.el); it.state = 1; }
+      if (it.got) return;
+      const d = age / 1000 * it.spd;
+      it.x = it.dir > 0 ? -it.w + d : sc.W - d;
+      if (it.x > sc.W + 4 || it.x < -it.w - 4) { it.state = 2; it.el.remove(); return; }
+      alive++;
+      it.el.style.transform = 'translate(' + it.x.toFixed(1) + 'px,' + (it.y + Math.sin(age / 380 + it.ph) * 10).toFixed(1) + 'px)';
+    });
+    if (left <= 0 || !alive) return endScoop();
+    requestAnimationFrame(scoopFrame);
+  }
+  function scoopTap(e) {
+    if (!sc || sc.done) return;
+    const area = $('sarea'), ar = area.getBoundingClientRect();
+    const x = e.clientX - ar.left, y = e.clientY - ar.top;
+    const ring = document.createElement('i'); ring.className = 'sring'; ring.style.left = x + 'px'; ring.style.top = y + 'px';
+    area.appendChild(ring); setTimeout(() => ring.remove(), 500);
+    const b = e.target.closest('.sfish'); if (!b) return;
+    const it = sc.items[+b.dataset.i]; if (!it || it.got || it.state !== 1) return;
+    it.got = true; sc.caught.push(it.i);
+    $('scoopN').textContent = sc.caught.length;
+    b.classList.add('got');
+    const fl = document.createElement('div'); fl.className = 'float'; fl.textContent = '+' + fmt(s.scoop.fish[it.i].val);
+    fl.style.left = x + 'px'; fl.style.top = y + 'px'; area.appendChild(fl); setTimeout(() => fl.remove(), 1300);
+    setTimeout(() => { it.state = 2; b.remove(); }, 350);
+    const h = area.querySelector('.shint'); if (h) h.remove();
+  }
+  function endScoop() {
+    if (!sc || sc.done) return;
+    sc.done = true;
+    $('scoop').hidden = true; document.documentElement.classList.remove('lock');
+    $('sarea').innerHTML = '';
+    const caught = sc.caught.slice(); sc = null;
+    if (!s.scoop) return;
+    if (!caught.length) {
+      E.finishScoop(s, [], -1); act();
+      openSheet('<h3>すくえませんでした</h3><p>魚はするりと逃げていきました。網は20分にひとつ戻ります。</p><div class="acts"><button type="button" class="main" data-close>水槽にもどる</button></div>');
+      return renderAll();
+    }
+    scoopPick = { caught: caught, keep: -1 };
+    const fish = s.scoop.fish, t = s.scoop.t, room = s.tanks[t].fish.length < E.cap(s, t);
+    // いちばんよさそうな魚を先に選んでおく：図鑑にない色 → めずらしい色 → 高い魚
+    const best = caught.slice().sort((a, b) => (E.isFound(s, fish[a].sp, fish[a].v) ? 1 : 0) - (E.isFound(s, fish[b].sp, fish[b].v) ? 1 : 0) || fish[b].v - fish[a].v || fish[b].val - fish[a].val)[0];
+    if (room) scoopPick.keep = best;
+    renderScoopResult();
+  }
+  let scoopPick = null;
+  function renderScoopResult() {
+    const fish = s.scoop.fish, t = s.scoop.t, room = s.tanks[t].fish.length < E.cap(s, t), k = scoopPick.keep;
+    let total = 0; scoopPick.caught.forEach((i) => { if (i !== k) total += fish[i].val; });
+    openSheet('<h3>' + scoopPick.caught.length + '匹すくいました</h3><p>' + (room ? '1匹だけ水槽に持ち帰れます。ほかはしんじゅになります。' : '水槽がいっぱいなので、すべてしんじゅになります。') + '</p>' +
+      '<div class="catch">' + scoopPick.caught.map((i) => {
+        const x = fish[i], f = FI[x.sp], isNew = !E.isFound(s, x.sp, x.v);
+        return '<button type="button" class="cell' + (i === k ? ' sel' : '') + '" data-keep="' + i + '"' + (room ? '' : ' disabled') + ' aria-pressed="' + (i === k) + '">' +
+          (isNew ? '<em>NEW</em>' : '') + fishSvg(f, x.v) + '<span>' + esc(f.name) + '</span>' + (x.v ? vbadge(x.v) : '') + '</button>';
+      }).join('') + '</div>' +
+      '<p class="lead" style="margin:10px 2px 0">しんじゅ +' + fmt(total) + (k >= 0 ? '・「' + esc(FI[fish[k].sp].name) + '」を持ち帰る' : '') + '</p>' +
+      '<div class="acts">' + (room && k >= 0 ? '<button type="button" data-keep="-1">持ち帰らない</button>' : '') +
+      '<button type="button" class="main" data-scoopok>' + (k >= 0 ? '持ち帰る' : 'しんじゅにする') + '</button></div>');
+  }
+  function finishScoopUI(keep) {
+    const pick = scoopPick || { caught: [] }; scoopPick = null;
+    const r = E.finishScoop(s, pick.caught, keep);
+    if (!r.ok) return;
+    act();
+    $('sheet').hidden = true; sheetOpen = false;
+    if (r.pearls) toast('しんじゅ +' + fmt(r.pearls));
+    if (r.kept) {
+      toast(FI[r.kept.sp].name + 'を水槽に迎えました');
+      if (r.kept.isNew) discover(r.kept.sp + ':' + r.kept.v);
+    }
+    renderAll(true);
+  }
+
+  // ---- 新しい遊びのお知らせ（前から遊んでいる人へ） ----
+  let newsPending = false;
+  function showNews() {
+    s.news = 2; act();
+    openSheet('<h3>水槽に新しい遊びが増えました</h3><ul>' +
+      '<li><b>あみすくい</b>：20秒のミニゲーム。すくった魚はしんじゅになり、1匹は持ち帰れます。まだ図鑑にない魚や、いろちがいが混ざることも。網は20分にひとつ戻ります。</li>' +
+      '<li><b>お客さんの注文</b>：15分ごとに届きます。おとなの魚を届けると、たくさんのしんじゅがもらえます。</li>' +
+      '<li><b>ごちそう</b>（30分にいちど）：10分間、しんじゅと卵が2倍の「ごきげんタイム」。</li>' +
+      '<li><b>ガラスみがき</b>（1時間にいちど）：10分間、いろちがいが生まれやすい「きらきらタイム」。</li>' +
+      '<li>泳いでいる魚をタップすると、さわれます。魚のくわしい情報は、下の一覧から見られます。</li></ul>' +
+      '<div class="acts"><button type="button" class="main" data-close>ためしてみる</button></div>');
   }
 
   function fishSheet(u) {
@@ -987,6 +1421,8 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
     items.push('しんじゅが ' + fmt(ev.earned) + ' たまりました');
     if (ev.laid) items.push('卵が' + ev.laid + '個生まれました');
     if (ev.born) items.push('卵が' + ev.born + '個かえりました');
+    if (ev.orders) items.push('お客さんから注文が' + ev.orders + '件届きました');
+    if (ev.nets) items.push('網が' + ev.nets + 'つ戻りました');
     ev.found.forEach((k) => { const [sp, v] = k.split(':'); items.push('図鑑に「' + FI[sp].name + (+v ? '（' + VNAME[+v] + '）' : '') + '」が加わりました'); });
     D.TANKS.forEach((tk, t) => {
       if (ev.hungry[t]) items.push(tk.name + 'の魚が、おなかをすかせていた時間がありました');
@@ -1048,7 +1484,7 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
     if (bookTab === 9) {
       const days = Math.max(1, Math.ceil((Date.now() - s.created) / 86400000));
       const st = [['ふつう', E.variantCount(s, 0) + ' / 24'], ['いろちがい', E.variantCount(s, 1) + ' / 24'], ['まぼろし', E.variantCount(s, 2) + ' / 24'],
-        ['かえった卵', fmt(s.stats.born) + '個'], ['集めたしんじゅ', fmt(s.stats.earned)], ['えさやり', fmt(s.stats.feeds) + '回'], ['そうじ', fmt(s.stats.cleans) + '回'], ['水槽をはじめて', days + '日目']];
+        ['かえった卵', fmt(s.stats.born) + '個'], ['集めたしんじゅ', fmt(s.stats.earned)], ['えさやり', fmt(s.stats.feeds) + '回'], ['そうじ', fmt(s.stats.cleans) + '回'], ['届けた注文', fmt(s.stats.orders) + '件'], ['すくった魚', fmt(s.stats.caught) + '匹'], ['水槽をはじめて', days + '日目']];
       body = '<div class="stats">' + st.map((x) => '<div class="stat"><small>' + x[0] + '</small><b>' + x[1] + '</b></div>').join('') + '</div><button type="button" class="danger" data-reset>はじめからやり直す</button>';
     } else {
       body = '<div class="bookgrid">' + E.BY_TANK[bookTab].map((f) => {
@@ -1097,10 +1533,12 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 
   function handleEv(ev, allowSheet) {
     if (ev.found.length || ev.born || ev.laid) act();
-    if (ev.away > 2 / 60) { welcome(ev); return; }
+    if (ev.away > 2 / 60 && !sc) { welcome(ev); return; }
+    if (ev.orders && !sc) toast('お客さんから注文が届きました');
     if (!ev.found.length) return;
-    if (allowSheet && !sheetOpen) discover(ev.found[0]);
-    ev.found.slice(allowSheet && !sheetOpen ? 1 : 0).forEach((k) => { const [sp, v] = k.split(':'); toast('図鑑に「' + FI[sp].name + (+v ? '（' + VNAME[+v] + '）' : '') + '」が加わりました'); });
+    const sheetOk = allowSheet && !sheetOpen && !sc;
+    if (sheetOk) discover(ev.found[0]);
+    ev.found.slice(sheetOk ? 1 : 0).forEach((k) => { const [sp, v] = k.split(':'); toast('図鑑に「' + FI[sp].name + (+v ? '（' + VNAME[+v] + '）' : '') + '」が加わりました'); });
   }
 
   // ---- イベント ----
@@ -1116,7 +1554,14 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
     if (d.v) return showView(d.v);
     if (d.tank !== undefined) return setTank(+d.tank);
     if (d.close !== undefined) return closeSheet();
-    if (d.u !== undefined) return fishSheet(+d.u);
+    if (d.u !== undefined) return petFish(+d.u, b);
+    if (d.deliver) return deliverUI(+d.deliver, false);
+    if (d.deliveryes) return deliverUI(+d.deliveryes, true);
+    if (d.drop) { E.dropOrder(s, +d.drop); act(); toast('注文をことわりました。次の注文が早めに届きます'); return renderAll(); }
+    if (d.keep !== undefined) { if (scoopPick) { scoopPick.keep = +d.keep; renderScoopResult(); } return; }
+    if (d.scoopok !== undefined) return finishScoopUI(scoopPick ? scoopPick.keep : -1);
+    if (b.id === 'scoopBtn') return startScoopUI();
+    if (b.id === 'scoopEnd') return endScoop();
     if (d.fish !== undefined) return fishSheet(+d.fish);
     if (d.sell !== undefined) return sellConfirm(+d.sell);
     if (d.sellyes !== undefined) return doSell(+d.sellyes);
@@ -1148,6 +1593,7 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
     if (b.id === 'feed') {
       const r = E.feed(s, cur); if (!r.ok) { if (r.msg) toast(r.msg); return; }
       act();
+      if (r.boost) toast('ごきげんタイム！10分間、しんじゅと卵が2倍です');
       const fx = $('fx'), H = $('tank').clientHeight;
       for (let i = 0; i < 12; i++) {
         const p = document.createElement('i'); p.className = 'food';
@@ -1163,10 +1609,11 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
       const r = E.clean(s, cur); if (!r.ok) { if (r.msg) toast(r.msg); return; }
       act();
       const w = document.createElement('div'); w.className = 'wipe'; $('fx').appendChild(w); setTimeout(() => w.remove(), 1100);
-      toast('水がきれいになりました');
+      toast(r.shine ? 'きらきらタイム！10分間、いろちがいが生まれやすくなります' : '水がきれいになりました');
       return renderAll();
     }
   });
+  $('sarea').addEventListener('pointerdown', (e) => { e.preventDefault(); scoopTap(e); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && sheetOpen) closeSheet(); });
 
   // ---- 動かす ----
@@ -1174,7 +1621,9 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
     const ev = E.tick(s, Date.now());
     if (!fresh) handleEv(ev, false);
   }
-  if (fresh) openSheet('<h3>ゆらぎの水槽へようこそ</h3><p>金魚鉢に「あかひれ」が1匹います。</p><ul><li>えさをあげて、ときどき水をそうじしましょう。</li><li>元気な魚は「しんじゅ」を生みます。しんじゅで仲間を迎えましょう。</li><li>同じ種類のおとなが2匹いると卵ができます。まれに色ちがいが生まれます。</li><li>閉じているあいだも、時間は進みます。</li></ul><div class="acts"><button type="button" class="main" data-close>はじめる</button></div>');
+  if (fresh) s.news = 2;
+  else if (s.news !== 2) { if (sheetOpen) newsPending = true; else showNews(); }
+  if (fresh) openSheet('<h3>ゆらぎの水槽へようこそ</h3><p>金魚鉢に「あかひれ」が1匹います。</p><ul><li>えさをあげて、ときどき水をそうじしましょう。30分にいちどの「ごちそう」で、しばらく真珠と卵が2倍になります。</li><li>元気な魚は「しんじゅ」を生みます。しんじゅで仲間を迎えましょう。</li><li>同じ種類のおとなが2匹いると卵ができます。まれに色ちがいが生まれます。</li><li>「あみすくい」で魚をすくったり、お客さんの注文に魚を届けたりすると、しんじゅがたくさんもらえます。</li><li>閉じているあいだも、時間は進みます。</li></ul><div class="acts"><button type="button" class="main" data-close>はじめる</button></div>');
   renderAll(true);
   requestAnimationFrame(frame);
   scheduleBubble();
