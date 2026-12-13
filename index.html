@@ -424,7 +424,7 @@ html.lock,html.lock body{overflow:hidden}
       effect: function (lv, v) { return '水のよごれ方 ×' + v; }, desc: '水がにごりにくくなる。水草も増える。' },
     { id: 'snail', name: 'おそうじ貝', costs: [1500, 80000, 4000000], val: [0, 3, 6, 12],
       effect: function (lv, v) { return lv ? '1時間に よごれ −' + v : 'まだいない'; }, desc: 'ガラスや砂をきれいにしてくれる貝。' },
-    { id: 'size', name: '水槽を広げる', costs: [800, 100000, 12000000], val: [0, 2, 4, 6],
+    { id: 'size', name: '水槽を広げる', costs: [800, 30000, 1000000, 30000000, 600000000, 10000000000, 150000000000, 2000000000000], val: [0, 2, 4, 6, 9, 12, 16, 20, 25],
       effect: function (lv, v) { return 'どの水槽にも +' + v + '匹'; }, desc: 'ひとつの水槽に入る魚が増える。' },
     { id: 'light', name: 'ライト', costs: [500, 12000, 400000, 10000000, 300000000], val: [1, 1.15, 1.3, 1.45, 1.6, 1.8],
       effect: function (lv, v) { return 'しんじゅ ×' + v; }, desc: '魚がきらきらして、しんじゅをたくさん生む。' },
@@ -492,6 +492,9 @@ html.lock,html.lock body{overflow:hidden}
     { id: 'c3', text: '「まぼろし」を32種類見つける', kind: 'variant', v: 2, n: 32, reward: 4000000000 },
     { id: 'g37', text: '図鑑をすべて埋める', kind: 'found', n: 144, reward: 10000000000 }
   ];
+
+  // 「道具をすべて最大にする」の回数は、道具の段階数から決める
+  GOALS.forEach(function (g) { if (g.id === 'g33') g.n = UPGRADES.reduce(function (n, u) { return n + u.costs.length; }, 0); });
 
   const D = { TANKS: TANKS, FISH: FISH, VARIANTS: VARIANTS, UPGRADES: UPGRADES, GOALS: GOALS,
     FOOD_PER_FISH: 2, DIRT_PER_FISH: 1, MURKY: 80 };
